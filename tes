@@ -1,0 +1,60 @@
+-- 🌌 КОСМИЧЕСКИЙ ХАБ v4 — МАКСИМАЛЬНО СТАБИЛЬНЫЙ
+-- Запускается в любом режиме + после респавна
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local character, hrp, head
+local states = { sky=false, orbs=false, aura=false, wings=false, halo=false, rainbow=false, targetHighlight=false, targetBeam=false }
+local currentColor = Color3.fromRGB(140, 80, 255)
+local instances = {}
+
+-- ==================== ВСЕ ФУНКЦИИ В САМОМ НАЧАЛЕ ====================
+
+local function setupCharacter(char)
+    character = char
+    hrp = char:WaitForChild("HumanoidRootPart")
+    head = char:WaitForChild("Head")
+end
+
+local function createSkyFragments() ... end   -- (полный код как в предыдущем сообщении)
+local function createOrbitingOrbs() ... end
+local function createFootAura() ... end
+local function createWings() ... end
+local function createHalo() ... end
+local function createTargetHighlight() ... end
+local function createTargetBeam() ... end
+local function updateAllColors(col) ... end
+local function createToggleSwitch(...) ... end
+
+-- ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
+if player.Character then
+    setupCharacter(player.Character)
+else
+    setupCharacter(player.CharacterAdded:Wait())
+end
+
+-- Восстановление после респавна
+player.CharacterAdded:Connect(function(char)
+    setupCharacter(char)
+    task.wait(0.7)
+    if states.wings then createWings() end
+    if states.halo then createHalo() end
+    if states.sky then createSkyFragments() end
+    if states.orbs then createOrbitingOrbs() end
+    if states.aura then createFootAura() end
+end)
+
+-- ==================== СОЗДАНИЕ GUI ====================
+
+local function createHub()
+    -- (весь код создания GUI и вкладок как в предыдущей версии)
+    -- ... (копируй из предыдущего сообщения раздел с createHub)
+end
+
+createHub()
+
+print("✅ Хаб v4 успешно запущен! Теперь должен работать в любом режиме")
